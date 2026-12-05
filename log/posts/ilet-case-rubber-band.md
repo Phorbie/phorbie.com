@@ -30,7 +30,7 @@ The plan was a slim, modular case: a thin inner shell, with accessories that cli
 
 So we made it one piece. A single PETG shell, with steel plates built into the back. The plates hold to MagSafe-compatible chargers and mounts, and to the case's own strap, which closes with one magnet.
 
-![Graphite case for the iLet with its strap lifted, showing the two steel plates on the back](/img/case-open-plates.webp "Strap up, plates showing.")
+![Graphite case for the iLet with its strap lifted, showing the two steel plates on the back](/img/photo/back-open-graphite-black.webp "Strap up, plates showing.")
 
 One piece meant fewer joints to get right. It didn't mean fewer prints.
 

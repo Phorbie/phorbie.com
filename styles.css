@@ -254,7 +254,6 @@ section { padding-block: clamp(3.5rem, 8vw, 6rem); }
 .hero-copy .lede { color: var(--band-muted); }
 .hero-x h1 em { font-style: normal; text-decoration: underline; text-decoration-color: var(--caution); text-decoration-thickness: 0.1em; text-underline-offset: 0.12em; }
 .hero-media { position: relative; }
-.lineup { width: 100%; height: auto; filter: drop-shadow(0 18px 22px rgba(0,0,0,.28)); }
 .launch-note { display: inline-flex; align-items: center; gap: 0.55rem; font: 500 0.82rem var(--font-mono); color: var(--band-muted); }
 .launch-note::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--caution); flex: none; }
 
@@ -408,7 +407,17 @@ table.specs { width: 100%; border-collapse: collapse; font-size: 0.98rem; min-wi
   content: ""; position: absolute; left: 8%; right: 8%; bottom: -3%; height: 10%; z-index: 0; pointer-events: none;
   border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.45), transparent); filter: blur(4px);
 }
-.hero-media .lineup { position: relative; z-index: 1; filter: drop-shadow(0 24px 26px rgba(0,0,0,.35)); }
+/* Photoreal studio renders, crossfading through the shell colors (index.html) */
+.hero-photo { position: relative; z-index: 1; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background: #7A7A78; box-shadow: 0 24px 40px rgba(0,0,0,.35); }
+.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s ease; }
+.hero-photo img.is-on { opacity: 1; }
+/* Color-matched photo pair on the iLet page */
+#photos .section-head { margin-bottom: 1.75rem; }
+.photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.photo-pair figure { margin: 0; }
+.photo-pair img { width: 100%; height: auto; border-radius: var(--radius); background: #7A7A78; display: block; }
+.photo-pair figcaption { font: 500 0.78rem var(--font-mono); color: var(--muted, #6B6B68); margin-top: 0.5rem; }
+@media (max-width: 700px) { .photo-pair { grid-template-columns: 1fr; } }
 
 /* Part callouts on the hero image, set like labels on a drawing */
 .callouts { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
@@ -499,8 +508,6 @@ main:has(> .nf) { display: flex; flex-direction: column; }
   background-image: radial-gradient(rgba(255,255,255,.075) 1px, transparent 1.3px); background-size: 18px 18px;
 }
 .nf .wrap { position: relative; z-index: 1; }
-/* Photo cards: the index label sits on a small chip so it reads over any background */
-.pcard-media:has(img.photo) .pcard-media:has(img.photo) 
 /* Perimeters: soft contour lines around blocks or a product footprint, the secondary
    pattern to the dot grid. One or two places per page, never as a section divider. */
 .hero-media .contours {

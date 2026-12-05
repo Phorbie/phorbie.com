@@ -1,7 +1,21 @@
-/* Scroll reveals and keys. Skipped when the viewer prefers reduced motion. */
+/* Scroll reveals, keys and the hero crossfade. Skipped when the viewer prefers reduced motion. */
 (function () {
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce || !("IntersectionObserver" in window)) return;
+  if (reduce) return;
+
+  // Home hero: crossfade the studio renders through the shell colors.
+  var hero = document.getElementById("hero-photo");
+  if (hero) {
+    var shots = hero.querySelectorAll("img"), n = 0;
+    setInterval(function () {
+      if (document.hidden) return;
+      shots[n].classList.remove("is-on");
+      n = (n + 1) % shots.length;
+      shots[n].classList.add("is-on");
+    }, 3200);
+  }
+
+  if (!("IntersectionObserver" in window)) return;
   document.documentElement.classList.add("motion");
 
   var io = new IntersectionObserver(function (entries) {
