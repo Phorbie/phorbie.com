@@ -93,6 +93,25 @@
       </div>
     </section>
 
+    <section id="photos" style="padding-block:3rem">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Studio renders</p>
+          <h2 id="photos-title">Graphite shell, black strap.</h2>
+        </div>
+        <div class="photo-pair" aria-live="polite">
+          <figure>
+            <img id="photo-front" src="img/photo/front-graphite-black.webp" srcset="img/photo/front-graphite-black-600.webp 600w, img/photo/front-graphite-black-900.webp 900w, img/photo/front-graphite-black.webp 1200w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1200px) calc(50vw - 30px), 560px" width="1200" height="900" alt="Graphite case from the open front, with the black strap looped over the top" loading="lazy">
+            <figcaption>Front, strap closed</figcaption>
+          </figure>
+          <figure>
+            <img id="photo-back" src="img/photo/back-open-graphite-black.webp" srcset="img/photo/back-open-graphite-black-600.webp 600w, img/photo/back-open-graphite-black-900.webp 900w, img/photo/back-open-graphite-black.webp 1200w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1200px) calc(50vw - 30px), 560px" width="1200" height="900" alt="Graphite case from the back with the black strap lifted, showing the two steel plates" loading="lazy">
+            <figcaption>Back, strap open</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <section id="how" class="band how">
       <div class="wrap how-grid">
         <div class="how-stage">
@@ -306,6 +325,18 @@
         if (tm) tm.pbrMetallicRoughness.setBaseColorFactor(strapHex[pick.strap]);
       }
       function paint() { paintOne(viewer); paintOne(scrollViewer); }
+      function photos() {
+        var sh = pick.shell, st = pick.strap, sn = names[sh], tn = names[st].toLowerCase();
+        [["photo-front", "front", sn + " case from the open front, with the " + tn + " strap looped over the top"],
+         ["photo-back", "back-open", sn + " case from the back with the " + tn + " strap lifted, showing the two steel plates"]].forEach(function (p) {
+          var el = document.getElementById(p[0]), b = "img/photo/" + p[1] + "-" + sh + "-" + st;
+          if (!el) return;
+          el.srcset = b + "-600.webp 600w, " + b + "-900.webp 900w, " + b + ".webp 1200w";
+          el.src = b + ".webp";
+          el.alt = p[2];
+        });
+        document.getElementById("photos-title").textContent = sn + " shell, " + tn + " strap.";
+      }
       if (viewer) viewer.addEventListener("load", function () { paint(); setT(viewer, 0); });
       ["shell", "strap"].forEach(function (group) {
         document.querySelectorAll('input[name="' + group + '"]').forEach(function (input) {
@@ -313,6 +344,7 @@
             pick[group] = input.value;
             document.getElementById(group + "-name").textContent = names[input.value];
             paint();
+            photos();
           });
         });
       });
